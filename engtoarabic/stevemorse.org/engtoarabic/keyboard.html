@@ -1,0 +1,360 @@
+<html>
+  
+<!-- Mirrored from stevemorse.org/arabic/keyboard.htm by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 27 Dec 2022 10:49:51 GMT -->
+<head>
+    <title>Transliterating Arabic to English in One Step</title>
+<!--
+    <META http-equiv=Content-Type content="text/html; charset=iso-8859-6">
+-->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="email.js"></script>
+    <script src="keyboard_utf8.js"></script>
+    <script src="selection.js"></script>
+    <script>
+
+      var arabicText;
+
+      var retard;
+      var retardInitialized = false;
+
+      function GetParameter(parameter) {
+
+        // convert query string to array of individual arguments
+        var query = getQueryString();
+        var arglist = query.split("&");
+
+        // process each argument
+        for (j in arglist) {
+          var equalSign = arglist[j].indexOf("=");
+          var leftSide = (equalSign == -1) ? arglist[j] : arglist[j].substr(0, equalSign);
+          if (leftSide == parameter) {
+            var rightSide = (equalSign == -1) ? "" : arglist[j].substr(equalSign+1);
+            return unescape(rightSide);
+          }
+        }
+        return "";
+      }
+
+      function getQueryString() {
+        var url = document.location.toString();
+        var questionmarkPosition = url.indexOf("?");
+        return (questionmarkPosition == -1) ? "" : url.substr(questionmarkPosition+1);
+      }
+
+      function retarded() {
+        if (!retardInitialized) {
+          if (navigator.appName == "Netscape") {
+            retard = (navigator.appVersion.charAt(0) <= 4);
+          } else if (navigator.appVersion.indexOf("MSIE")!=-1) {
+            retard = (parseFloat(navigator.appVersion.split("MSIE")[1]) < 5.5);
+          } else {
+            retard = false; // any other browser, assume it's a recent one
+          }
+        }
+        retardInitialized = true;
+        return retard;
+      }
+
+      function FinishUp() {
+        self.parent.FinishUp(arabicText);
+      }
+
+      function KeyPressed() {
+        if (retarded()) return;
+        CaptureArabic();
+      }
+
+      function FieldChanged() {
+        if (!retarded()) return; // each change was processed when the keys were pressed
+        CaptureArabic;
+      }
+
+      function CaptureArabic() {
+        var arabicField = document.myform.arabic;
+        arabicText = arabicField.value;
+        if (retarded()) {
+          var reverseText = '';
+          for (var i=0; i<arabicText.length; i++) {
+            reverseText = reverseText + arabicText.charAt((arabicText.length-1)-i);
+          }
+          arabicText = reverseText;
+        }
+        DisplayArabic();
+        FinishUp();
+      }
+
+      function DisplayArabic() {
+        var arabicField = document.myform.arabic;
+        var text = arabicText;
+        if (retarded()) {
+          var reverseText = '';
+          for (var i=0; i<text.length; i++) {
+            reverseText = reverseText + text.charAt((text.length-1)-i);
+          }
+          text = reverseText;
+        }
+        if (arabicField.value != text) {
+          arabicField.value = text;
+        }
+      }
+
+      function Keycap(name, letter) {
+        if (letter == BLANK) {
+          document.write('<TD xwidth="10%">&nbsp;</TD>')
+        } else {
+          var keytop = retarded() ? name : letter;
+          document.write('<TD xwidth="10%"><DIV align=center><xFONT face=David>' +
+                          '&nbsp;<a href="javascript:Insert(\'' + letter + '\');">' + keytop + '</a>&nbsp;' +
+                          '</xFONT></DIV></TD>');
+        }
+      }
+
+      function Keyname(name, letter) {
+        document.write('<TD xwidth="10%"><DIV align=center><xFONT face=David>' +
+                        '&nbsp;<a href="javascript:Insert(\'' + letter + '\');">' + name + '</a>&nbsp;' + letter + '&nbsp;' +
+                        '</xFONT></DIV></TD>');
+      }
+
+      function StartTable() {
+        document.write
+          ('<table borderColor=#000000 align="center"' +
+           ' cellSpacing=1 cellPadding=0 border="2" bgColor=#ffcc99><tr>')
+      }
+
+      function EndTable() {
+        document.write('</tr></table>')
+      }
+
+      function NextRow() {
+        document.write('</tr><tr>')
+      }
+
+      function KeyboardInit(first) {
+        for (i=0; i<document.myform.style.length; i++) {
+          if (document.myform.style[i].value == style) {
+            document.myform.style[i].checked = true;
+            break;
+          }
+        }
+        var leftposition = 0;
+        var rightposition = 0;
+        if (first) {
+          leftposition = GetParameter("leftposition");
+          rightposition = GetParameter("rightposition");
+        } else {
+          arabicText = "";
+        }
+        DisplayArabic();
+        setSelectionRange(document.myform.arabic, leftposition, rightposition);
+        FinishUp();
+        document.myform.arabic.focus();
+      }
+
+      function Insert(letter) {
+        var leftPos = getSelectionStart(document.myform.arabic);
+        var rightPos = getSelectionEnd(document.myform.arabic);
+        arabicText = arabicText.substring(0,leftPos) + letter + arabicText.substring(rightPos, arabicText.length);
+        DisplayArabic();
+        setSelectionRange(document.myform.arabic, leftPos+1, leftPos+1);
+        FinishUp();
+        document.myform.arabic.focus();
+      }
+
+      function SwapKeyboard(k) {
+        parent.frames[0].location.replace
+         (String(document.location).split("?")[0] +
+           "?style=" + k +
+            "&leftposition=" + getSelectionStart(document.myform.arabic) +
+            "&rightposition=" + getSelectionEnd(document.myform.arabic) +
+           "&text=" + escape(arabicText));
+      }
+
+    </script>
+  </head>
+
+  <body xtext=#003399 link=#003399 bgColor=#ffffff onload="KeyboardInit(true);">
+
+    <center>
+      <font size="5">
+        <script>
+          document.write(self.parent.title);
+        </script>
+      </font>
+      <br>
+      <font size="4">
+        <script>emailhref()</script>Stephen P. Morse</a>, San Francisco
+      </font>
+      <br>
+      <br>
+    </center>
+
+    <form name=myform>
+
+      <center>
+        <script>
+          for (var i in self.parent.buttons) {
+            document.write
+              ('<input type="button" value="' + self.parent.buttons[i][0] +
+               '" onclick="self.parent.window.location = \'' + self.parent.buttons[i][1] + '\'">\n');
+          }
+        </script>
+        <br><br>
+        Enter Arabic text here
+        <span dir="rtl">
+          <input name="arabic" size="16" onkeyup="KeyPressed();" onchange="FieldChanged();">
+        </span>
+        <br><br>
+        <table>
+          <tr>
+            <td>
+              keyboard style:
+              &nbsp;&nbsp;&nbsp;
+            </td>
+            <td>
+              <input type="radio" name="style" value="rtl" onclick="SwapKeyboard('rtl');">
+              Right to Left
+              &nbsp;&nbsp;&nbsp;
+            </td>
+            <td>
+              <input type="radio" name="style" value="ltr" onclick="SwapKeyboard('ltr');">
+              Left to Right
+              &nbsp;&nbsp;&nbsp;
+            </td>
+            <td>
+              <input type="radio" name="style" value="nonames" onclick="SwapKeyboard('nonames');">
+              Letters only
+            </td>
+          </tr>
+        </table>
+      </center>
+
+      <script>
+
+        var arabicText = GetParameter("text");
+
+        var style = GetParameter("style");
+        if (style == "") {
+          style = "rtl";
+        }
+        StartTable();
+        if (style == "ltr") {
+          Keyname("Alef", ALEF);
+          Keyname("Beh", BEH);
+          Keyname("Teh", TEH);
+          Keyname("Theh", THEH);
+          Keyname("Jeem", JEEM);
+          Keyname("Hah", HAH);
+          Keyname("Khah", KHAH);
+          Keyname("Dal", DAL);
+          Keyname("Thal", THAL);
+          Keyname("Reh", REH);
+          NextRow();
+          Keyname("Zain", ZAIN);
+          Keyname("Seen", SEEN);
+          Keyname("Sheen", SHEEN);
+          Keyname("Sad", SAD);
+          Keyname("Dad", DAD);
+          Keyname("Tah", TAH);
+          Keyname("Zah", ZAH);
+          Keyname("Ain", AIN);
+          Keyname("Ghain", GHAIN);
+          Keyname("Feh", FEH);
+          NextRow();
+          Keyname("",BLANK);
+          Keyname("Qaf", QAF);
+          Keyname("Kaf", KAF);
+          Keyname("Lam", LAM);
+          Keyname("Meem", MEEM);
+          Keyname("Noon", NOON);
+          Keyname("Heh", HEH);
+          Keyname("Waw", WAW);
+          Keyname("Yeh", YEH);
+          Keyname("",BLANK);
+        } else if (style == "rtl") {
+          Keyname("Reh", REH);
+          Keyname("Thal", THAL);
+          Keyname("Dal", DAL);
+          Keyname("Khah", KHAH);
+          Keyname("Hah", HAH);
+          Keyname("Jeem", JEEM);
+          Keyname("Theh", THEH);
+          Keyname("Teh", TEH);
+          Keyname("Beh", BEH);
+          Keyname("Alef", ALEF);
+          NextRow();
+          Keyname("Feh", FEH);
+          Keyname("Ghain", GHAIN);
+          Keyname("Ain", AIN);
+          Keyname("Zah", ZAH);
+          Keyname("Tah", TAH);
+          Keyname("Dad", DAD);
+          Keyname("Sad", SAD);
+          Keyname("Sheen", SHEEN);
+          Keyname("Seen", SEEN);
+          Keyname("Zain", ZAIN);
+          NextRow();
+          Keyname("",BLANK);
+          Keyname("Yeh", YEH);
+          Keyname("Waw", WAW);
+          Keyname("Heh", HEH);
+          Keyname("Noon", NOON);
+          Keyname("Meem", MEEM);
+          Keyname("Lam", LAM);
+          Keyname("Kaf", KAF);
+          Keyname("Qaf", QAF);
+          Keyname("",BLANK);
+        } else {
+          Keycap("Dad", DAD);
+          Keycap("Sad", SAD);
+          Keycap("Theh", THEH);
+          Keycap("Qaf", QAF);
+          Keycap("Feh", FEH);
+          Keycap("Ghain", GHAIN);
+          Keycap("Ain", AIN);
+          Keycap("Heh", HEH);
+          Keycap("Khah", KHAH);
+          Keycap("Hah", HAH);
+          Keycap("Jeem", JEEM);
+          Keycap("Dal", DAL);
+          NextRow();
+          Keycap("Sheen", SHEEN);
+          Keycap("Seen", SEEN);
+          Keycap("Yeh", YEH);
+          Keycap("Beh", BEH);
+          Keycap("Lam", LAM);
+          Keycap("Alef", ALEF);
+          Keycap("Teh", TEH);
+          Keycap("Noon", NOON);
+          Keycap("Meem", MEEM);
+          Keycap("Kaf", KAF);
+          Keycap("Tah", TAH);
+          Keycap("",BLANK);
+          NextRow();
+          Keycap("",BLANK);
+          Keycap("",BLANK);
+          Keycap("",BLANK);
+          Keycap("Thal", THAL);
+          Keycap("Reh", REH);
+          Keycap("",BLANK);
+          Keycap("",BLANK);
+          Keycap("",BLANK);
+          Keycap("Waw", WAW);
+          Keycap("Zain", ZAIN);
+          Keycap("Zah", ZAH);
+          Keycap("",BLANK);
+        }
+        EndTable();
+      </script>
+
+      <br>
+
+      <center>
+        <input type="button" value="Clear" onclick="KeyboardInit(false);">
+      </center>
+
+    </form>
+  </body>
+
+
+<!-- Mirrored from stevemorse.org/arabic/keyboard.htm by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 27 Dec 2022 10:49:52 GMT -->
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Add Map</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h2>Check your location</h2>
+    <div id="map"></div>
+    <div class="err-modal">
+      <div class="error-text">You are outside the desired office radius!</div>
+      <div class="close-btn">&times;</div>
+    </div>
+   <!--  <form id="location-feed-form" class="hidden-input">
+      <input
+        type="text"
+        placeholder="Latitude"
+        id="latitude"
+        name="latitude" value="25.267751276309003"
+        required
+      /> 
+      <input
+        type="text"
+        placeholder="Longitude"
+        id="longitude"
+        name="longitude" value="51.54449054375891"
+        required
+      />
+      <button id="add-lat-lng">Add</button>
+    </form> -->
+    <script
+      async
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB-XSk8dCgXxUvob01qZmWQTDflYQYiVb8&libraries=geometry&callback=initMap"
+    ></script>
+    <script src="./map.js"></script>
+  </body>
+</html> 

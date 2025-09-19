@@ -1,0 +1,77 @@
+ 
+  <link rel='stylesheet' href='https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css'>
+  
+
+<div style="padding-bottom: 10px; height:25px">
+  <label class="labelModalPP">Datum</label>
+  <input id="datemask" class="inputModalPP" autocomplete="false" style="position: absolute;left: 100px;height: 20px; width:128px" onkeypress="incrementDate(this.value, 1,event)"/>
+                        </div>
+                        
+  <script src='https://code.jquery.com/jquery-2.2.2.min.js'></script>
+<script src='https://code.jquery.com/ui/1.12.1/jquery-ui.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/3.3.4/jquery.inputmask.bundle.min.js'></script><script  src="./script.js"></script>
+ 
+
+<script>
+  var incrementor = 1;
+function incrementDate(a, incrementor) {
+  let unicode = event.which;
+  if (unicode == 43) {
+
+    var parts = a.split("/");
+    var dt = new Date(
+      parseInt(parts[2], 10),      // year
+      parseInt(parts[1], 10) - 1,  // month (starts with 0)
+      parseInt(parts[0], 10)       // date
+    );
+    dt.setTime(dt.getTime() + incrementor * 86400000);
+    parts[2] = "" + dt.getFullYear();
+    parts[1] = "" + (dt.getMonth() + incrementor);
+    if (parts[1].length < 2) {
+      parts[1] = "0" + parts[1];
+    }
+    parts[0] = "" + dt.getDate();
+    if (parts[0].length < 2) {
+      parts[0] = "0" + parts[0];
+    }
+    document.getElementById('datemask').value = parts.join(".");
+  }
+  if (unicode == 45) {
+    var incrementor1 = 1;
+    var parts = a.split(".");
+    var dt = new Date(
+      parseInt(parts[2], 10),      // year
+      parseInt(parts[1], 10) - 1,  // month (starts with 0)
+      parseInt(parts[0], 10)       // date
+    );
+    dt.setTime(dt.getTime() - incrementor1 * 86400000);
+    parts[2] = "" + dt.getFullYear();
+    parts[1] = "" + (dt.getMonth() + incrementor1);
+    if (parts[1].length < 2) {
+      parts[1] = "0" + parts[1];
+    }
+    parts[0] = "" + dt.getDate();
+    if (parts[0].length < 2) {
+      parts[0] = "0" + parts[0];
+    }
+    document.getElementById('datemask').value = parts.join(".");
+  }
+};
+
+$("#datemask").datepicker({
+  dateFormat: "dd.mm.yy",
+  constrainInput: false,
+  changeMonth: true,
+  changeYear: true,
+  onSelect: function (selectedDate) {
+    $(this).datepicker("hide");
+  }
+});
+$("#datemask").inputmask({
+  alias: "date",
+  placeholder: "dd.mm.yyyy",
+  inputFormat: "dd.mm.yyyy",
+  showMaskOnHover: false
+});
+
+</script>

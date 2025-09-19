@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Add Map</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h2>Check your location</h2>
+    <div id="map"></div>
+    <div class="err-modal">
+      <div class="error-text">You are outside the desired office radius!</div>
+      <div class="close-btn">&times;</div>
+    </div>
+   <!--  <form id="location-feed-form" class="hidden-input">
+      <input
+        type="text"
+        placeholder="Latitude"
+        id="latitude"
+        name="latitude" value="25.267751276309003"
+        required
+      /> 
+      <input
+        type="text"
+        placeholder="Longitude"
+        id="longitude"
+        name="longitude" value="51.54449054375891"
+        required
+      />
+      <button id="add-lat-lng">Add</button>
+    </form> -->
+    <div id="turn-on-location" class="hidden-locator">Please give access to your current Location.</div>
+    <div class="input-boxes">
+      <div class="user-location">
+        <span class="locations">Current Location: </span>
+        <input type="text" placeholder="Employees's Location Latitude" id="employee-lat">
+        <input type="text" placeholder="Employees's Location Longitude" id="employee-lng">
+      </div>
+      <div class="assign-location">
+        <span class="locations">Assigned Office Location: </span>
+        <input type="text" value="25.27362826572934" placeholder="Assigned Location Latitude" id="assigned-lat">
+        <input type="text" value="51.41458783211794" placeholder="Assigned Location Longitude" id="assigned-lng">
+        <button id="submit-btn">Submit</button>
+      </div>
+    </div>
+    <script
+      async
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB-XSk8dCgXxUvob01qZmWQTDflYQYiVb8&libraries=geometry&callback=initMap"
+    ></script>
+    <script src="./map.js"></script>
+  </body>
+</html> 

@@ -1,0 +1,80 @@
+<html>
+  
+<!-- Mirrored from stevemorse.org/arabic/eng2ara.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 27 Dec 2022 10:49:44 GMT -->
+<head>
+    <title>Transliterating English to Arabic in One Step</title>
+<!--
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-6">
+    <script>charset="iso-8859-6";</script>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=unicode">
+
+    <meta http-equiv="Content-Type" content="text/html; charset=windows-1256">
+    <script>charset="windows-1256";</script>
+-->
+    <script>charset="unicode";</script>
+
+    <script language="javascript" src="preamble.js" type="text/javascript" xml:space="preserve"></script>
+    <script language="javascript" src="script_steve.js" type="text/javascript" xml:space="preserve"></script>
+
+    <script src=../email.js></script>
+
+    <script>
+      function Transliterate() {
+        var result = convertNow(document.myform.english.value);
+        if (result == "") {
+          result = "&nbsp;";
+        }
+        document.getElementById("arabic").innerHTML = "<font size='5'>" + result + "</font>";
+        for (var i=0; i<decode.length; i++) {
+          var from = decode[i][0];
+          var to = decode[i][1];
+          result = result.replace(RegExp(from, "g"), to);
+        }
+        document.getElementById("arabic_letters").innerHTML = result;
+      }
+    </script>
+
+  </head>
+
+  <body xtext=#003399 link=#003399 bgColor=#ffffff onload="document.myform.english.focus();">
+    
+    <form name=myform>
+
+      <center>
+        Enter English text here
+        <input name="english" value="" size=50 onkeyup="Transliterate();">
+        <br>
+        <font size="2">Hint: Where appropriate, using "kh" instead of "ch" will reduce the number of incorrect transliterations</font>
+        <br>
+        <br>
+        <input name="possibilities" value="all" type="radio" checked
+               onclick="SetPossibilities('all'); Transliterate(document.myform.dialect, document.myform.english.value);">
+        Show all possibilities
+        <input name="possibilities" value="one" type="radio"
+               onclick="SetPossibilities('one'); Transliterate(document.myform.dialect, document.myform.english.value);">
+        Show most likely possibility only
+        <br>
+        <br>
+       Arabic text will appear below as you type<br>
+      </center>
+      <hr>
+      <div id="arabic" style='text-align:right;'>
+        &nbsp;
+      </div>
+      <hr>
+      <center>
+        <br>
+        Names of Arabic characters<br>
+      </center>
+      <hr>
+      <div id="arabic_letters">
+        &nbsp;
+      </div>
+      <hr>
+    </form>
+    
+  </body>
+
+<!-- Mirrored from stevemorse.org/arabic/eng2ara.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 27 Dec 2022 10:49:47 GMT -->
+</html>

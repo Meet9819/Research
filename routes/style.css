@@ -1,0 +1,15 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+h2 {
+  margin: 20px;
+}
+
+#map {
+  width: calc(100% - 40px);
+  margin: 0 20px;
+  height: 500px;
+}

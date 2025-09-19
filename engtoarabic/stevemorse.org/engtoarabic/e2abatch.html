@@ -1,0 +1,126 @@
+<html>
+  
+<!-- Mirrored from stevemorse.org/arabic/e2abatch.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 27 Dec 2022 10:49:47 GMT -->
+<head>
+
+<!--
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-6">
+    <script>charset="iso-8859-6";</script>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=unicode">
+
+    <meta http-equiv="Content-Type" content="text/html; charset=windows-1256">
+    <script>charset="windows-1256";</script>
+-->
+    <script>charset="unicode";</script>
+
+    <title>English to Arabic Batch Transliterations</title>
+    <script language="javascript" src="preamble.js" type="text/javascript" xml:space="preserve"></script>
+    <script language="javascript" src="script_steve.js" type="text/javascript" xml:space="preserve"></script>
+    <script language="javascript">debugging = false</script>
+
+    <script src=../email.js></script>
+
+    <script>
+
+      var outputLine = "";
+
+      function FlushOutput() {
+        document.form.database.value = outputLine;
+        outputLine = "";
+      }
+
+      function Compute() {
+        var text = document.form.rawdatabase.value;
+        
+        if (text.length == 0) {
+          alert ("Nothing to convert");
+          return;
+        }
+        var lines = text.split('\n');
+        for (var i=0; i<lines.length; i++) {
+          var line = lines[i];
+
+          // strip spaces from either end of line
+          while (line.charAt(0) == " ") {
+            line = line.substr(1);
+          }
+          var length = line.length;
+          while (line.charAt(--length) == " ") {
+            line = line.substr(0,length);
+          }
+
+          // clean up line a little more
+          if (line.length == 0 && i == lines.length-1) {
+            break;
+          }
+          if (line.charAt(line.length-1) == '\r') {
+            line = line.substr(0,line.length-1);
+          }
+
+          // parse the line
+          outputLine = outputLine + convertNow(line) + "\n";
+        }
+        FlushOutput();
+      }
+
+      function clear() {
+        document.form.database.value =
+          "Do not enter English text here\n" +
+          "Use the left-side box";
+        document.form.rawdatabase.value = "";
+      }
+
+    </script>
+  </head>
+
+  <body onload="clear();">
+    <form name="form">
+      <center>
+        <font size="5">
+          English to Arabic Batch Transliterations in One Step
+        </font>
+        <br>
+        <font size="4">
+          <script>emailhref()</script>Stephen P. Morse</a>, San Francisco
+        </font>
+        <br><br>
+        <input type="button" value="Interactive Mode" onclick="window.location='eng2ara.html'">
+<!--
+        <input type="button" value="My Other Webpages" onclick="window.location='../index.html'">
+-->
+        <input type="button" value="My Other Webpages" onclick="window.location='https://stevemorse.org/index.html'">
+        <br><br>
+        <b>Type or Copy-and-Paste English names into left box, then click </b>
+        <input type="button" value="Process" onclick="Compute();">
+        <br>
+        <textarea name="rawdatabase" rows="20" cols="35" wrap="off">
+        </textarea>
+        <span dir="rtl">
+          <textarea name="database" rows="20" cols="35" wrap="off">
+          </textarea>
+        </span>
+
+        <br>
+        <input name="possibilities" value="all" type="radio" checked
+               onclick="SetPossibilities('all');">
+        Show all possibilities
+        <input name="possibilities" value="one" type="radio"
+               onclick="SetPossibilities('one');">
+        Show most likely possibility only
+        <br>
+
+      </center>
+      <br><br>
+    </form>
+    <br>
+    <font size="2">
+      &copy; Stephen P. Morse, 2009
+    </font>
+    <br><a href="https://stevemorse.org/index.html" target="_top"><img src="../favicon.jpg"></a>
+  </body>
+
+
+<!-- Mirrored from stevemorse.org/arabic/e2abatch.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 27 Dec 2022 10:49:47 GMT -->
+</html>
+	
